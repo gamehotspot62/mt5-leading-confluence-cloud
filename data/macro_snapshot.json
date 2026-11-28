@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-28T16:21:36Z",
+  "updated_utc": "2026-11-28T17:20:09Z",
   "global_bias": 2,
   "global_regime": {
     "vix": 23.81,
@@ -122,8 +122,8 @@
         "netflow_pts": -9.4,
         "ex_supply_30d_pct": -2.65,
         "stablecoins_30d_pct": -5.43,
-        "funding_8h": -4.1e-05,
-        "funding_pts": 0.8,
+        "funding_8h": -4.3e-05,
+        "funding_pts": 0.9,
         "fear_greed": 10.0
       }
     },
