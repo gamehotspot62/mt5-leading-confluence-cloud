@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-11-30T06:52:54Z",
+  "updated_utc": "2026-11-30T08:42:49Z",
   "global_bias": 2,
   "global_regime": {
-    "vix": 23.81,
+    "vix": 23.24,
     "vix3m": 23.82,
-    "vix_vix3m_ratio": 1.0,
+    "vix_vix3m_ratio": 0.976,
     "vix_state": "CONTANGO_RISK_ON",
     "hy_oas_pct": 3.77,
     "hy_oas_chg20": 0.51,
@@ -13,14 +13,14 @@
     "yield_curve_10y2y": 0.25,
     "fed_net_liq_trillion": 5.83,
     "fed_net_liq_4w_pct": 1.46,
-    "dxy": 104.21,
-    "dxy_ret20_pct": 2.29,
+    "dxy": 104.2,
+    "dxy_ret20_pct": 2.27,
     "breadth_rsp_spy_20d_pct": 4.84,
     "credit_hyg_tlt_20d_pct": -0.98,
     "tech_qqq_xlp_20d_pct": -13.41,
     "stablecoins": {
-      "total_usd_b": 280.42,
-      "chg_7d_pct": -0.79,
+      "total_usd_b": 280.41,
+      "chg_7d_pct": -0.8,
       "chg_30d_pct": -5.43
     },
     "fear_greed": {
@@ -229,7 +229,7 @@
     },
     "USDJPY": {
       "asset_class": "fx",
-      "bias_score": 12,
+      "bias_score": 11,
       "note": "COT88_ETF-4_VIXCont",
       "cot": {
         "ok": true,
