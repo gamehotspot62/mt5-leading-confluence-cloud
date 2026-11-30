@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-30T04:05:23Z",
+  "updated_utc": "2026-11-30T05:30:25Z",
   "global_bias": 2,
   "global_regime": {
     "vix": 23.81,
@@ -13,8 +13,8 @@
     "yield_curve_10y2y": 0.25,
     "fed_net_liq_trillion": 5.83,
     "fed_net_liq_4w_pct": 1.46,
-    "dxy": 104.17,
-    "dxy_ret20_pct": 2.24,
+    "dxy": 104.13,
+    "dxy_ret20_pct": 2.21,
     "breadth_rsp_spy_20d_pct": 4.84,
     "credit_hyg_tlt_20d_pct": -0.98,
     "tech_qqq_xlp_20d_pct": -13.41,
@@ -204,7 +204,7 @@
     },
     "GBPUSD": {
       "asset_class": "fx",
-      "bias_score": -16,
+      "bias_score": -15,
       "note": "COT22_ETF-22_VIXCont",
       "cot": {
         "ok": true,
