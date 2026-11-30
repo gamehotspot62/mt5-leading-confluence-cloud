@@ -1,8 +1,8 @@
-# LeadingConfluencePro Cloud Macro/OnChain/ETF/COT Feed | Updated UTC: 2026-11-30T02:57:03Z
+# LeadingConfluencePro Cloud Macro/OnChain/ETF/COT Feed | Updated UTC: 2026-11-30T04:05:23Z
 SYMBOL,BIAS_SCORE,SOURCE_NOTE
 XAUUSD,-24,COT100_ETF-25_VIXCont
 BTCUSD,-21,MVRV_Value_ExInflow_ExtremeFearContrarian_COT3
-ETHUSD,-26,ExInflow_ExtremeFearContrarian_ETF-25_VIXCont
+ETHUSD,-9,MVRV_Value_ExInflow_ExtremeFearContrarian_ETF-25
 XAGUSD,-17,COT98_ETF-25_VIXCont
 USOIL,-6,COT99_ETF-13_VIXCont
 EURUSD,-17,COT1_ETF-18_VIXCont
