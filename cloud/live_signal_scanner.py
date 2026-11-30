@@ -229,6 +229,7 @@ def _compute_live_bar_features_and_probs(
 
 
 def _send_notifications(new_alerts: List[Dict[str, Any]]) -> bool:
+    new_alerts = [a for a in new_alerts if a.get("grade") == "A+"]
     if not new_alerts:
         return False
 
@@ -248,7 +249,7 @@ def _send_notifications(new_alerts: List[Dict[str, Any]]) -> bool:
         tg_all_ok = True
         for start in range(0, len(sorted_alerts), chunk_size):
             batch = sorted_alerts[start : start + chunk_size]
-            lines = ["<b>LeadingConfluencePro v2.10 — Confirmed Live Signals</b>"]
+            lines = ["<b>LeadingConfluencePro v2.10 — Confirmed A+ Live Signals</b>"]
             for a in batch:
                 sym_h = html.escape(str(a["symbol"]))
                 tf_h = html.escape(str(a["timeframe"]))
@@ -296,7 +297,7 @@ def _send_notifications(new_alerts: List[Dict[str, Any]]) -> bool:
 
     if discord_url:
         try:
-            dlines = ["**LeadingConfluencePro v2.10 — Confirmed Live Signals**"]
+            dlines = ["**LeadingConfluencePro v2.10 — Confirmed A+ Live Signals**"]
             for a in new_alerts[:10]:
                 prob_txt = f" | ML {a['ml_prob']*100:.0f}%" if a.get("ml_prob") is not None else ""
                 dlines.append(
@@ -420,6 +421,11 @@ def run_live_scan() -> Dict[str, Any]:
                 if not ml_passed:
                     continue
 
+                dir_str = "BUY" if cand["dir"] == 1 else "SELL"
+                grade = _signal_grade(int(cand["score"]), prob, ml_thresh, dir_str, int(macro_val))
+                if grade != "A+":
+                    continue
+
                 if cand["bar_idx"] == last_closed_idx:
                     latest_sig_dir = int(cand["dir"])
 
@@ -427,11 +433,9 @@ def run_live_scan() -> Dict[str, Any]:
                 if cand_ts.tzinfo is None:
                     cand_ts = cand_ts.tz_localize("UTC")
                 bar_age_sec = (now_dt - cand_ts).total_seconds()
-                dir_str = "BUY" if cand["dir"] == 1 else "SELL"
                 entry_val = float(cand["entry"])
                 sl_val = float(cand["sl"])
                 sl_dist_pct = round(abs(entry_val - sl_val) / max(abs(entry_val), 1e-9) * 100.0, 2)
-                grade = _signal_grade(int(cand["score"]), prob, ml_thresh, dir_str, int(macro_val))
 
                 sig_obj = {
                     "symbol": sym,

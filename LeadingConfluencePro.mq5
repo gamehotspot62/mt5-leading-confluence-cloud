@@ -7,8 +7,8 @@
 //+------------------------------------------------------------------+
 #property copyright "LeadingConfluencePro Quantitative Architecture"
 #property link      "https://github.com/gamehotspot62/mt5-leading-confluence-cloud"
-#property version   "2.11"
-#property description "Universal non-repainting leading confluence indicator v2.11 (Merged SSRN 1.10):"
+#property version   "2.12"
+#property description "Universal non-repainting leading confluence indicator v2.12 (Merged SSRN 1.10):"
 #property description "1) BVC + CLV Order Flow Delta & CVD Divergence (microstructure)"
 #property description "2) Wyckoff Liquidity Sweep / SFP, Squeeze Breakout & VWAP Pullback"
 #property description "3) SSRN Causal HTF EMA50/200 Regime, Channel Breakout & EMA Pullback"
@@ -194,6 +194,7 @@ input bool            InpEnableEmail              = false;         // Email Noti
 input bool            InpEnableSound              = false;         // Play Sound Alert
 input string          InpSoundFile                = "alert2.wav";  // Sound File Name
 input bool            InpQueueBridgeTelegram      = true;          // Queue Alerts to LCP_TelegramOutbox.txt for CloudBridge Relay
+input bool            InpOnlyAPlusSignals         = true;          // Only Plot & Alert A+ Confirmed Signals (Score>=80, ML+5%, Macro Aligned)
 
 input group "=== 7. SSRN Hybrid Mode, HTF Regime & Playbooks ==="
 input ENUM_MERGE_MODE       InpMergeMode           = MERGE_HYBRID_PRO;          // Engine Mode (Hybrid Pro / Pure SSRN / Baseline)
@@ -1798,6 +1799,23 @@ void WriteDecisionCSVRow(const int barIdx,
 }
 
 //+------------------------------------------------------------------+
+//| Helper: Check A+ Signal Quality Gate                             |
+//+------------------------------------------------------------------+
+bool IsAPlusSignal(const int dir,
+                   const int scoreVal,
+                   const double mlProb,
+                   const bool mlApplied,
+                   const double mlThresh,
+                   const int macroBias)
+{
+   if(scoreVal < 80)
+      return false;
+   if(mlApplied && mlProb < (mlThresh + 0.05))
+      return false;
+   return ((dir == 1 && macroBias >= 15) || (dir == -1 && macroBias <= -15));
+}
+
+//+------------------------------------------------------------------+
 //| Helper: Enqueue Closed-Bar Alert to CloudBridge Telegram Outbox  |
 //+------------------------------------------------------------------+
 void EnqueueBridgeTelegram(const string rawMsg)
@@ -1837,9 +1855,11 @@ void FireSignalAlerts(const int barIdx,
       string mlStr    = (MLProbBuffer[barIdx] > 0.0) ? StringFormat(" | ML: %.0f%%", MLProbBuffer[barIdx] * 100.0) : "";
       string lotStr   = g_liveSizing.valid ? StringFormat(" | Lots: %.2f", g_liveSizing.lots) : "";
 
-      string msg = StringFormat("LeadingConfluencePro v2.11 [%s %s] CONFIRMED %s (%s) | Score: %d/100%s%s | Entry: %s | SL: %s | TP1: %s | TP2: %s | Bar: %s",
+      string gradeTag = InpOnlyAPlusSignals ? " [A+]" : "";
+      string msg = StringFormat("LeadingConfluencePro v2.12 [%s %s] CONFIRMED%s %s (%s) | Score: %d/100%s%s | Entry: %s | SL: %s | TP1: %s | TP2: %s | Bar: %s",
                                 _Symbol,
                                 EnumToString(_Period),
+                                gradeTag,
                                 dirStr,
                                 pbStr,
                                 scoreVal,
@@ -1853,14 +1873,14 @@ void FireSignalAlerts(const int barIdx,
 
       if(InpEnableAlert) Alert(msg);
       if(InpEnablePush)  SendNotification(msg);
-      if(InpEnableEmail) SendMail(StringFormat("LCPv2.11 %s %s %s (%d)", _Symbol, EnumToString(_Period), dirStr, scoreVal), msg);
+      if(InpEnableEmail) SendMail(StringFormat("LCPv2.12%s %s %s %s (%d)", gradeTag, _Symbol, EnumToString(_Period), dirStr, scoreVal), msg);
       if(InpEnableSound && StringLen(InpSoundFile) > 0) PlaySound(InpSoundFile);
       EnqueueBridgeTelegram(msg);
    }
 
    if(InpAlertOnExit && g_exitReason[barIdx] != EXIT_NONE)
    {
-      string emsg = StringFormat("LeadingConfluencePro v2.11 [%s %s] SIMULATED EXIT (%s) @ %s | Bar: %s",
+      string emsg = StringFormat("LeadingConfluencePro v2.12 [%s %s] SIMULATED EXIT (%s) @ %s | Bar: %s",
                                  _Symbol,
                                  EnumToString(_Period),
                                  ExitReasonName(g_exitReason[barIdx]),
@@ -1868,8 +1888,7 @@ void FireSignalAlerts(const int barIdx,
                                  TimeToString(time[barIdx], TIME_DATE | TIME_MINUTES));
       if(InpEnableAlert) Alert(emsg);
       if(InpEnablePush)  SendNotification(emsg);
-      if(InpEnableEmail) SendMail(StringFormat("LCPv2.11 EXIT %s %s (%s)", _Symbol, EnumToString(_Period), ExitReasonName(g_exitReason[barIdx])), emsg);
-      EnqueueBridgeTelegram(emsg);
+      if(InpEnableEmail) SendMail(StringFormat("LCPv2.12 EXIT %s %s (%s)", _Symbol, EnumToString(_Period), ExitReasonName(g_exitReason[barIdx])), emsg);
    }
 }
 
@@ -2194,7 +2213,7 @@ void SimulateTradesAndVisuals(const int rates_total,
    string tfName = EnumToString(_Period);
    StringReplace(tfName, "PERIOD_", "");
    string modeTag = (InpMergeMode == MERGE_HYBRID_PRO) ? "HYBRID_PRO" : ((InpMergeMode == MERGE_SSRN_REGIME_ONLY) ? "SSRN_REGIME" : "SSRN_MA_BASE");
-   string titleStr = StringFormat("LEADING CONFLUENCE PRO v2.10 [%s %s] | Mode: %s | Closed-Bar Causal", _Symbol, tfName, modeTag);
+   string titleStr = StringFormat("LEADING CONFLUENCE PRO v2.12 [%s %s] | Mode: %s%s | Closed-Bar Causal", _Symbol, tfName, modeTag, InpOnlyAPlusSignals ? " | A+ ONLY" : "");
    SetDashLabel(g_prefix + "R1", titleStr, xTxt, yTxt, clrWhite, 9);
    yTxt += dy;
 
@@ -2457,7 +2476,7 @@ int OnInit()
 
    IndicatorSetInteger(INDICATOR_DIGITS, _Digits);
    IndicatorSetString(INDICATOR_SHORTNAME,
-                      StringFormat("LeadingConfluencePro v2.10 (%d+)", g_effMinScore));
+                      StringFormat("LeadingConfluencePro v2.12 (%d+%s)", g_effMinScore, InpOnlyAPlusSignals ? " A+ ONLY" : ""));
 
    return INIT_SUCCEEDED;
 }
@@ -3468,6 +3487,15 @@ int OnCalculate(const int rates_total,
                sellValid = false;
          }
 
+         bool mlApplied = (InpUseCloudMLFilter && g_mlLoaded);
+         if(InpOnlyAPlusSignals)
+         {
+            if(buyValid && !IsAPlusSignal(1, bullScore, bullProb, mlApplied, g_effMLMinProb, g_cachedMacroBias))
+               buyValid = false;
+            if(sellValid && !IsAPlusSignal(-1, bearScore, bearProb, mlApplied, g_effMLMinProb, g_cachedMacroBias))
+               sellValid = false;
+         }
+
          if(buyValid && !sellValid)
          {
             finalDir     = 1;
@@ -3503,6 +3531,13 @@ int OnCalculate(const int rates_total,
                finalExtreme = bearStructExtreme;
             }
          }
+      }
+
+      if(InpOnlyAPlusSignals && finalDir != 0)
+      {
+         bool mlAppliedFinal = (InpMergeMode == MERGE_HYBRID_PRO && InpUseCloudMLFilter && g_mlLoaded);
+         if(!IsAPlusSignal(finalDir, finalScore, finalProb, mlAppliedFinal, g_effMLMinProb, g_cachedMacroBias))
+            finalDir = 0;
       }
 
       if(finalDir == 1)
