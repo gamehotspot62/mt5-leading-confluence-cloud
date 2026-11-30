@@ -114,7 +114,7 @@
 
     <div class="section">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
-        <h2 style="margin:0;">Live Closed-Bar Confirmed Signals (M5 / M15 / H1 &bull; Open Markets &bull; Browser RT + Cloud)</h2>
+        <h2 style="margin:0;">Live Closed-Bar Confirmed A+ Signals (M5 / M15 / H1 &bull; Open Markets &bull; Browser RT + Cloud)</h2>
         <div id="tfFilterStrip" style="display:flex;gap:6px;">
           <button class="btn tf-btn" data-tf="ALL" onclick="setTfFilter('ALL')" style="padding:4px 10px;font-size:0.76rem;color:var(--green);border-color:var(--green);">All TFs</button>
           <button class="btn tf-btn" data-tf="M5" onclick="setTfFilter('M5')" style="padding:4px 10px;font-size:0.76rem;">M5</button>
@@ -136,7 +136,7 @@
             <th>Class</th>
             <th>Status</th>
             <th>Close (M15)</th>
-            <th>Bar (UTC)</th>
+            <th>Bar (PKT)</th>
             <th title="Composite Macro/On-Chain/ETF/COT bias [-100..+100]">Macro Bias</th>
             <th title="Top macro/flow drivers active for this symbol">Macro Driver</th>
             <th title="Order Flow Imbalance [-1..+1]: 60% BVC + 40% CLV">OFI</th>
@@ -230,6 +230,25 @@
         btn.style.borderColor = active ? "var(--green)" : "var(--border)";
       });
       if (liveState.signals) renderSignals(liveState.signals);
+    }
+
+    const PKT_OFFSET_MS = 5 * 3600000;
+    function formatPKT(isoOrMs, mode = "full") {
+      if (isoOrMs == null || isoOrMs === "") return "—";
+      const ms = (typeof isoOrMs === "number") ? isoOrMs : Date.parse(isoOrMs);
+      if (!Number.isFinite(ms)) return String(isoOrMs);
+      const d = new Date(ms + PKT_OFFSET_MS);
+      const pad = (n) => String(n).padStart(2, "0");
+      const yyyy = d.getUTCFullYear();
+      const mm = pad(d.getUTCMonth() + 1);
+      const dd = pad(d.getUTCDate());
+      const hh = pad(d.getUTCHours());
+      const mi = pad(d.getUTCMinutes());
+      const ss = pad(d.getUTCSeconds());
+      if (mode === "time") return `${hh}:${mi}:${ss} PKT`;
+      if (mode === "hm") return `${hh}:${mi} PKT`;
+      if (mode === "short") return `${mm}-${dd} ${hh}:${mi} PKT`;
+      return `${yyyy}-${mm}-${dd} ${hh}:${mi} PKT`;
     }
 
     const CRYPTO_BINANCE_PAIRS = [
@@ -838,29 +857,32 @@
           ];
           const prob = evalMLProbJS(mlModel, feats);
           if (prob === null || prob >= mlThresh) {
-            if (i === lastClosedIdx) latestSigDir = finalDir;
-            if (i >= lastClosedIdx - maxBarsLookback && (nowMs - bi.t) <= maxAgeMs) {
-              const dirStr = finalDir === 1 ? "BUY" : "SELL";
-              signals.push({
-                symbol: sym,
-                timeframe: tfName,
-                bar_time_utc: new Date(bi.t).toISOString().slice(0, 16) + "Z",
-                is_fresh_closed_bar: i === lastClosedIdx,
-                market_open: true,
-                direction: dirStr,
-                playbook: pbName,
-                grade: signalGrade(scoreVal, prob, mlThresh, dirStr, mb),
-                score: scoreVal,
-                ml_prob: prob != null ? Number(prob.toFixed(3)) : null,
-                macro_bias: mb,
-                ssrn_regime: ssrnDir,
-                entry: Number(entry.toFixed(6)),
-                sl: Number(sl.toFixed(6)),
-                sl_dist_pct: Number((Math.abs(entry - sl) / Math.max(Math.abs(entry), 1e-9) * 100.0).toFixed(2)),
-                tp1: Number(tp1.toFixed(6)),
-                tp2: Number(tp2.toFixed(6)),
-                source: "LIVE_RT",
-              });
+            const dirStr = finalDir === 1 ? "BUY" : "SELL";
+            const grade = signalGrade(scoreVal, prob, mlThresh, dirStr, mb);
+            if (grade === "A+") {
+              if (i === lastClosedIdx) latestSigDir = finalDir;
+              if (i >= lastClosedIdx - maxBarsLookback && (nowMs - bi.t) <= maxAgeMs) {
+                signals.push({
+                  symbol: sym,
+                  timeframe: tfName,
+                  bar_time_utc: new Date(bi.t).toISOString().slice(0, 16) + "Z",
+                  is_fresh_closed_bar: i === lastClosedIdx,
+                  market_open: true,
+                  direction: dirStr,
+                  playbook: pbName,
+                  grade: grade,
+                  score: scoreVal,
+                  ml_prob: prob != null ? Number(prob.toFixed(3)) : null,
+                  macro_bias: mb,
+                  ssrn_regime: ssrnDir,
+                  entry: Number(entry.toFixed(6)),
+                  sl: Number(sl.toFixed(6)),
+                  sl_dist_pct: Number((Math.abs(entry - sl) / Math.max(Math.abs(entry), 1e-9) * 100.0).toFixed(2)),
+                  tp1: Number(tp1.toFixed(6)),
+                  tp2: Number(tp2.toFixed(6)),
+                  source: "LIVE_RT",
+                });
+              }
             }
           }
         }
@@ -979,7 +1001,7 @@
       else if (prev && price < prev.price) dir = -1;
       liveState.liveSpot[sym] = {
         price: Number(price.toFixed(5)),
-        timeLocal: new Date().toLocaleTimeString(),
+        timeLocal: formatPKT(Date.now(), "time"),
         dir,
         src,
       };
@@ -1015,7 +1037,7 @@
       }
 
       if (updated) {
-        liveState.lastTickLocal = new Date().toLocaleTimeString();
+        liveState.lastTickLocal = formatPKT(Date.now(), "time");
         renderHeader();
         if (liveState.signals) renderTelemetry(liveState.signals, liveState.macro);
       }
@@ -1053,7 +1075,7 @@
       }));
       if (anyDone) {
         recomputeCachedLiveSignals();
-        if (liveState.lastTickLocal === "—") liveState.lastTickLocal = new Date().toLocaleTimeString();
+        if (liveState.lastTickLocal === "—") liveState.lastTickLocal = formatPKT(Date.now(), "time");
         renderHeader();
         if (liveState.signals) {
           renderSignals(liveState.signals);
@@ -1083,9 +1105,9 @@
       const day = d.getUTCDay();
       const mins = d.getUTCHours() * 60 + d.getUTCMinutes();
       const isWeekend = (day === 6) || (day === 5 && mins >= 22 * 60) || (day === 0 && mins < 22 * 60);
-      const utcStr = d.toISOString().slice(11, 16) + " UTC";
+      const pktStr = formatPKT(d.getTime(), "hm");
       const pills = [
-        `<span class="pill">Clock: ${utcStr}</span>`,
+        `<span class="pill">Clock: ${pktStr}</span>`,
         `<span class="pill pill-bull"><span class="live-dot"></span>CRYPTO 24/7</span>`,
       ];
       if (isWeekend) {
@@ -1115,7 +1137,7 @@
         ageTxt = `${ageMin}m ago`;
       }
       document.getElementById("timestamps").textContent =
-        `Macro Sync: ${macro?.updated_utc || "—"} | Cloud Scan: ${signals?.updated_utc || "—"} (${ageTxt}) | Live Tick: ${liveState.lastTickLocal} | ML: ${ml?.updated_utc || "—"} | Checked: ${liveState.checkedLocal} (${liveState.refSha}) • Auto: 10s live / 2m cloud`;
+        `Macro Sync: ${formatPKT(macro?.updated_utc, "full")} | Cloud Scan: ${formatPKT(signals?.updated_utc, "full")} (${ageTxt}) | Live Tick: ${liveState.lastTickLocal} | ML: ${formatPKT(ml?.updated_utc, "full")} | Checked: ${liveState.checkedLocal} (${liveState.refSha}) • Auto: 10s live / 2m cloud`;
       renderSessionStrip();
     }
 
@@ -1168,7 +1190,7 @@
         liveState.signals = signals;
         liveState.ml = ml;
         liveState.refSha = ref.sha;
-        liveState.checkedLocal = new Date().toLocaleTimeString();
+        liveState.checkedLocal = formatPKT(Date.now(), "time");
 
         recomputeCachedLiveSignals();
         renderHeader();
@@ -1234,7 +1256,7 @@
               </div>
             </div>
             <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">
-              Closed: ${s.bar_time_utc} &bull; Score <strong>${s.score}/100</strong>${mlTxt} &bull; Macro ${s.macro_bias >= 0 ? "+" : ""}${s.macro_bias} &bull; SSRN <span class="${ssrnCls}">${ssrnTxt}</span>
+              Closed: ${formatPKT(s.bar_time_utc, "full")} &bull; Score <strong>${s.score}/100</strong>${mlTxt} &bull; Macro ${s.macro_bias >= 0 ? "+" : ""}${s.macro_bias} &bull; SSRN <span class="${ssrnCls}">${ssrnTxt}</span>
             </div>
             <div style="font-family:monospace;font-size:0.83rem;">
               Entry: ${s.entry} | SL: <span class="neg">${s.sl}</span>${slPctTxt}<br/>
@@ -1251,7 +1273,7 @@
 
       const mergedMap = new Map();
       const pushSig = (s) => {
-        if (!s || s.market_open === false) return;
+        if (!s || s.market_open === false || s.grade !== "A+") return;
         const barMs = Date.parse(s.bar_time_utc);
         const maxAge = (s.timeframe === "M5") ? (3.5 * 3600000) : ((s.timeframe === "M15") ? (6.5 * 3600000) : (12 * 3600000));
         if (Number.isFinite(barMs) && (nowMs - barMs) > maxAge) return;
@@ -1281,7 +1303,7 @@
           playAlertChime();
           if ("Notification" in window && Notification.permission === "granted") {
             const top = freshOnes[0];
-            new Notification(`${top.symbol} ${top.timeframe} ${top.direction} (${top.playbook})`, {
+            new Notification(`${top.symbol} ${top.timeframe} A+ ${top.direction} (${top.playbook})`, {
               body: `Score ${top.score}/100 | Entry ${top.entry} | SL ${top.sl} | TP1 ${top.tp1}`,
             });
           }
@@ -1292,12 +1314,12 @@
 
       if (!list.length) {
         const tfTxt = (liveState.tfFilter === "ALL") ? "M5 (3.5h) / M15 (6.5h) / H1 (12h)" : liveState.tfFilter;
-        box.innerHTML = `<div class="neu">No confirmed signals on currently OPEN markets for ${tfTxt}. Browser evaluates BTC/ETH M5, M15 &amp; H1 every 30s directly from Binance and cloud scans all 10 assets every ~15 minutes.</div>`;
+        box.innerHTML = `<div class="neu">No confirmed A+ signals on currently OPEN markets for ${tfTxt}. Browser evaluates BTC/ETH M5, M15 &amp; H1 every 30s directly from Binance and cloud scans all 10 assets every ~15 minutes.</div>`;
       } else {
         box.innerHTML = renderSignalCardsHTML(list, false);
       }
 
-      const closedList = signals?.closed_market_last_signals || [];
+      const closedList = (signals?.closed_market_last_signals || []).filter(s => s && s.grade === "A+");
       if (closedBox) {
         if (closedList.length > 0) {
           closedBox.innerHTML = `<details><summary style="cursor:pointer;color:var(--muted);font-size:0.84rem;">Closed-Market Last Session Signals (${closedList.length} — Market Closed, Reference Only)</summary><div style="margin-top:10px;">${renderSignalCardsHTML(closedList, true)}</div></details>`;
@@ -1344,7 +1366,7 @@
         const liveSub = (isOpen && liveVal != null)
           ? `<div class="${tickCls}" style="font-size:0.75rem">Live: ${liveVal}${tickTime}</div>`
           : "";
-        const barTxt = r.bar_time_utc ? r.bar_time_utc.slice(5) : "—";
+        const barTxt = r.bar_time_utc ? formatPKT(r.bar_time_utc, "short") : "—";
 
         const gatePct = (r.ml_min_prob != null) ? (r.ml_min_prob * 100).toFixed(0) : "—";
         const pBuy = r.ml_buy_prob != null ? (r.ml_buy_prob * 100).toFixed(0) : null;
