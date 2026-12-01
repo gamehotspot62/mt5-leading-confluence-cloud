@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-01T00:45:48Z",
+  "updated_utc": "2026-12-01T02:58:08Z",
   "global_bias": 3,
   "global_regime": {
     "vix": 21.96,
@@ -13,15 +13,15 @@
     "yield_curve_10y2y": 0.19,
     "fed_net_liq_trillion": 5.83,
     "fed_net_liq_4w_pct": 1.54,
-    "dxy": 104.42,
-    "dxy_ret20_pct": 2.5,
+    "dxy": 104.37,
+    "dxy_ret20_pct": 2.57,
     "breadth_rsp_spy_20d_pct": 2.82,
     "credit_hyg_tlt_20d_pct": -0.65,
     "tech_qqq_xlp_20d_pct": -6.55,
     "stablecoins": {
-      "total_usd_b": 280.42,
-      "chg_7d_pct": -0.8,
-      "chg_30d_pct": -5.43
+      "total_usd_b": 279.77,
+      "chg_7d_pct": -0.92,
+      "chg_30d_pct": -5.2
     },
     "fear_greed": {
       "value": 12.0,
@@ -46,7 +46,7 @@
         {
           "ticker": "GLD",
           "ok": true,
-          "cmf10": -0.393,
+          "cmf10": -0.394,
           "ret10_pct": -6.56,
           "score": -25.0
         }
@@ -56,8 +56,8 @@
     },
     "BTCUSD": {
       "asset_class": "crypto",
-      "bias_score": -24,
-      "note": "ExNeut_NegFundSqueeze_ExtremeFearContrarian_COT1",
+      "bias_score": -21,
+      "note": "MVRV_Value_ExInflow_ExtremeFearContrarian_COT1",
       "cot": {
         "ok": true,
         "report_date": "2026-11-24",
@@ -78,7 +78,7 @@
         {
           "ticker": "FBTC",
           "ok": true,
-          "cmf10": -0.321,
+          "cmf10": -0.322,
           "ret10_pct": -15.44,
           "score": -25.0
         }
@@ -86,17 +86,20 @@
       "cot_score": -25.0,
       "etf_score": -25.0,
       "onchain": {
-        "netflow7_ratio": 0.0025,
-        "netflow_pts": -0.5,
-        "stablecoins_30d_pct": -5.43,
-        "funding_8h": -0.00015,
-        "funding_pts": 15.0,
+        "mvrv": 1.126,
+        "mvrv_pts": 30.0,
+        "netflow7_ratio": 0.0336,
+        "netflow_pts": -6.0,
+        "ex_supply_30d_pct": 2.11,
+        "stablecoins_30d_pct": -5.2,
+        "funding_8h": -0.000131,
+        "funding_pts": 2.6,
         "fear_greed": 12.0
       }
     },
     "ETHUSD": {
       "asset_class": "crypto",
-      "bias_score": -26,
+      "bias_score": -28,
       "note": "ExInflow_ExtremeFearContrarian_ETF-25_VIXCont",
       "cot": {
         "ok": false
@@ -113,10 +116,11 @@
       "cot_score": 0.0,
       "etf_score": -25.0,
       "onchain": {
-        "netflow7_ratio": 0.0446,
-        "netflow_pts": -8.0,
-        "stablecoins_30d_pct": -5.43,
-        "funding_8h": 0.0,
+        "netflow7_ratio": 0.0613,
+        "netflow_pts": -11.0,
+        "ex_supply_30d_pct": 0.29,
+        "stablecoins_30d_pct": -5.2,
+        "funding_8h": 1e-06,
         "funding_pts": -0.0,
         "fear_greed": 12.0
       }
@@ -138,7 +142,7 @@
         {
           "ticker": "SLV",
           "ok": true,
-          "cmf10": -0.29,
+          "cmf10": -0.291,
           "ret10_pct": -12.08,
           "score": -25.0
         }
@@ -163,7 +167,7 @@
         {
           "ticker": "USO",
           "ok": true,
-          "cmf10": -0.164,
+          "cmf10": -0.163,
           "ret10_pct": -5.57,
           "score": -15.7
         }
@@ -173,7 +177,7 @@
     },
     "EURUSD": {
       "asset_class": "fx",
-      "bias_score": -23,
+      "bias_score": -24,
       "note": "COT3_ETF-13_VIXCont",
       "cot": {
         "ok": true,
@@ -213,18 +217,18 @@
         {
           "ticker": "FXB",
           "ok": true,
-          "cmf10": -0.454,
+          "cmf10": -0.451,
           "ret10_pct": -1.19,
-          "score": -22.2
+          "score": -22.1
         }
       ],
       "cot_score": 2.1,
-      "etf_score": -22.2
+      "etf_score": -22.1
     },
     "USDJPY": {
       "asset_class": "fx",
-      "bias_score": 14,
-      "note": "COT91_ETF-4_VIXCont",
+      "bias_score": 15,
+      "note": "COT91_ETF-5_VIXCont",
       "cot": {
         "ok": true,
         "report_date": "2026-11-24",
@@ -238,13 +242,13 @@
         {
           "ticker": "FXY",
           "ok": true,
-          "cmf10": -0.096,
+          "cmf10": -0.105,
           "ret10_pct": 0.1,
-          "score": -4.2
+          "score": -4.5
         }
       ],
       "cot_score": -12.0,
-      "etf_score": -4.2
+      "etf_score": -4.5
     },
     "US500": {
       "asset_class": "index",
@@ -297,11 +301,11 @@
           "ok": true,
           "cmf10": -0.11,
           "ret10_pct": -3.2,
-          "score": -9.8
+          "score": -9.7
         }
       ],
       "cot_score": 21.2,
-      "etf_score": -9.8
+      "etf_score": -9.7
     }
   }
 }
