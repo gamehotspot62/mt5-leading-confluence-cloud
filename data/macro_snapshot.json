@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-01T22:39:56Z",
+  "updated_utc": "2026-12-02T00:20:57Z",
   "global_bias": 4,
   "global_regime": {
     "vix": 19.26,
@@ -13,19 +13,19 @@
     "yield_curve_10y2y": 0.19,
     "fed_net_liq_trillion": 5.829,
     "fed_net_liq_4w_pct": 1.54,
-    "dxy": 104.72,
-    "dxy_ret20_pct": 2.92,
+    "dxy": 104.73,
+    "dxy_ret20_pct": 2.93,
     "breadth_rsp_spy_20d_pct": 1.12,
     "credit_hyg_tlt_20d_pct": 1.45,
     "tech_qqq_xlp_20d_pct": -1.29,
     "stablecoins": {
-      "total_usd_b": 279.79,
-      "chg_7d_pct": -0.91,
-      "chg_30d_pct": -5.19
+      "total_usd_b": 279.76,
+      "chg_7d_pct": -0.92,
+      "chg_30d_pct": -5.2
     },
     "fear_greed": {
       "value": 12.0,
-      "avg7d": 12.6
+      "avg7d": 12.4
     }
   },
   "symbols": {
@@ -56,8 +56,8 @@
     },
     "BTCUSD": {
       "asset_class": "crypto",
-      "bias_score": -24,
-      "note": "MVRV_Value_ExInflow_ExtremeFearContrarian_COT1",
+      "bias_score": -37,
+      "note": "ExInflow_ExtremeFearContrarian_COT1_ETF-25",
       "cot": {
         "ok": true,
         "report_date": "2026-11-24",
@@ -86,21 +86,18 @@
       "cot_score": -25.0,
       "etf_score": -25.0,
       "onchain": {
-        "mvrv": 1.126,
-        "mvrv_pts": 30.0,
-        "netflow7_ratio": 0.0336,
-        "netflow_pts": -6.0,
-        "ex_supply_30d_pct": 2.11,
-        "stablecoins_30d_pct": -5.19,
-        "funding_8h": 0.0,
-        "funding_pts": -0.0,
+        "netflow7_ratio": 0.0408,
+        "netflow_pts": -7.3,
+        "stablecoins_30d_pct": -5.2,
+        "funding_8h": -0.0,
+        "funding_pts": 0.0,
         "fear_greed": 12.0
       }
     },
     "ETHUSD": {
       "asset_class": "crypto",
-      "bias_score": -12,
-      "note": "MVRV_Value_ExInflow_ExtremeFearContrarian_ETF-25",
+      "bias_score": -29,
+      "note": "ExInflow_ExtremeFearContrarian_ETF-25_VIXCont",
       "cot": {
         "ok": false
       },
@@ -116,13 +113,10 @@
       "cot_score": 0.0,
       "etf_score": -25.0,
       "onchain": {
-        "mvrv": 0.838,
-        "mvrv_pts": 30.0,
-        "netflow7_ratio": 0.0613,
-        "netflow_pts": -11.0,
-        "ex_supply_30d_pct": 0.29,
-        "stablecoins_30d_pct": -5.19,
-        "funding_8h": 2e-06,
+        "netflow7_ratio": 0.0721,
+        "netflow_pts": -13.0,
+        "stablecoins_30d_pct": -5.2,
+        "funding_8h": 0.0,
         "funding_pts": -0.0,
         "fear_greed": 12.0
       }
@@ -301,13 +295,13 @@
         {
           "ticker": "QQQ",
           "ok": true,
-          "cmf10": 0.003,
+          "cmf10": 0.004,
           "ret10_pct": 1.25,
-          "score": 2.0
+          "score": 2.1
         }
       ],
       "cot_score": 21.2,
-      "etf_score": 2.0
+      "etf_score": 2.1
     }
   }
 }
