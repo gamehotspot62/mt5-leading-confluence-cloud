@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-04T11:59:45Z",
+  "updated_utc": "2026-12-04T13:21:12Z",
   "global_bias": 1,
   "global_regime": {
-    "vix": 20.04,
+    "vix": 20.03,
     "vix3m": 20.31,
-    "vix_vix3m_ratio": 0.987,
+    "vix_vix3m_ratio": 0.986,
     "vix_state": "CONTANGO_RISK_ON",
     "hy_oas_pct": 3.48,
     "hy_oas_chg20": 0.16,
@@ -13,13 +13,13 @@
     "yield_curve_10y2y": 0.22,
     "fed_net_liq_trillion": 5.774,
     "fed_net_liq_4w_pct": -0.29,
-    "dxy": 105.18,
-    "dxy_ret20_pct": 3.57,
+    "dxy": 105.2,
+    "dxy_ret20_pct": 3.59,
     "breadth_rsp_spy_20d_pct": 2.16,
     "credit_hyg_tlt_20d_pct": 0.79,
     "tech_qqq_xlp_20d_pct": -2.61,
     "stablecoins": {
-      "total_usd_b": 279.51,
+      "total_usd_b": 279.52,
       "chg_7d_pct": -0.55,
       "chg_30d_pct": -4.46
     },
@@ -92,7 +92,7 @@
         "netflow_pts": -18.0,
         "ex_supply_30d_pct": 3.22,
         "stablecoins_30d_pct": -4.46,
-        "funding_8h": -0.000372,
+        "funding_8h": -0.000334,
         "funding_pts": 15.0,
         "fear_greed": 6.0
       }
@@ -122,8 +122,8 @@
         "netflow_pts": -20.0,
         "ex_supply_30d_pct": 2.87,
         "stablecoins_30d_pct": -4.46,
-        "funding_8h": -2.3e-05,
-        "funding_pts": 0.5,
+        "funding_8h": -3.2e-05,
+        "funding_pts": 0.6,
         "fear_greed": 6.0
       }
     },
