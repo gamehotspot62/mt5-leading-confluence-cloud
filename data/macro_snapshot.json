@@ -1,11 +1,11 @@
 {
-  "updated_utc": "2026-12-04T07:16:57Z",
-  "global_bias": 7,
+  "updated_utc": "2026-12-04T08:43:44Z",
+  "global_bias": -9,
   "global_regime": {
-    "vix": 18.46,
+    "vix": 21.38,
     "vix3m": 20.31,
-    "vix_vix3m_ratio": 0.909,
-    "vix_state": "CONTANGO_RISK_ON",
+    "vix_vix3m_ratio": 1.053,
+    "vix_state": "BACKWARDATION_RISK_OFF",
     "hy_oas_pct": 3.48,
     "hy_oas_chg20": 0.16,
     "real_10y_yield": 2.91,
@@ -13,15 +13,15 @@
     "yield_curve_10y2y": 0.22,
     "fed_net_liq_trillion": 5.774,
     "fed_net_liq_4w_pct": -0.29,
-    "dxy": 105.16,
-    "dxy_ret20_pct": 3.56,
+    "dxy": 105.11,
+    "dxy_ret20_pct": 3.51,
     "breadth_rsp_spy_20d_pct": 2.16,
     "credit_hyg_tlt_20d_pct": 0.79,
     "tech_qqq_xlp_20d_pct": -2.61,
     "stablecoins": {
-      "total_usd_b": 279.44,
-      "chg_7d_pct": -0.57,
-      "chg_30d_pct": -4.49
+      "total_usd_b": 279.48,
+      "chg_7d_pct": -0.56,
+      "chg_30d_pct": -4.47
     },
     "fear_greed": {
       "value": 6.0,
@@ -32,7 +32,7 @@
     "XAUUSD": {
       "asset_class": "metals",
       "bias_score": -33,
-      "note": "COT99_ETF-12_VIXCont",
+      "note": "COT99_ETF-12_VIXBack",
       "cot": {
         "ok": true,
         "report_date": "2026-11-24",
@@ -56,8 +56,8 @@
     },
     "BTCUSD": {
       "asset_class": "crypto",
-      "bias_score": -32,
-      "note": "MVRV_Value_ExInflow_ExtremeFearContrarian_COT1",
+      "bias_score": -31,
+      "note": "MVRV_Value_ExInflow_NegFundSqueeze_ExtremeFearContrarian",
       "cot": {
         "ok": true,
         "report_date": "2026-11-24",
@@ -91,15 +91,15 @@
         "netflow7_ratio": 0.0997,
         "netflow_pts": -18.0,
         "ex_supply_30d_pct": 3.22,
-        "stablecoins_30d_pct": -4.49,
-        "funding_8h": -0.00014,
-        "funding_pts": 2.8,
+        "stablecoins_30d_pct": -4.47,
+        "funding_8h": -0.000292,
+        "funding_pts": 15.0,
         "fear_greed": 6.0
       }
     },
     "ETHUSD": {
       "asset_class": "crypto",
-      "bias_score": -19,
+      "bias_score": -24,
       "note": "MVRV_Value_ExInflow_ExtremeFearContrarian_ETF-18",
       "cot": {
         "ok": false
@@ -121,16 +121,16 @@
         "netflow7_ratio": 0.1173,
         "netflow_pts": -20.0,
         "ex_supply_30d_pct": 2.87,
-        "stablecoins_30d_pct": -4.49,
-        "funding_8h": 2.2e-05,
-        "funding_pts": -0.4,
+        "stablecoins_30d_pct": -4.47,
+        "funding_8h": -1e-05,
+        "funding_pts": 0.2,
         "fear_greed": 6.0
       }
     },
     "XAGUSD": {
       "asset_class": "metals",
       "bias_score": -25,
-      "note": "COT100_ETF-11_VIXCont",
+      "note": "COT100_ETF-11_VIXBack",
       "cot": {
         "ok": true,
         "report_date": "2026-11-24",
@@ -154,8 +154,8 @@
     },
     "USOIL": {
       "asset_class": "energy",
-      "bias_score": 17,
-      "note": "COT97_ETF+3_VIXCont",
+      "bias_score": 1,
+      "note": "COT97_ETF+3_VIXBack",
       "cot": {
         "ok": true,
         "report_date": "2026-11-24",
@@ -179,8 +179,8 @@
     },
     "EURUSD": {
       "asset_class": "fx",
-      "bias_score": -32,
-      "note": "COT3_ETF-22_VIXCont",
+      "bias_score": -37,
+      "note": "COT3_ETF-22_VIXBack",
       "cot": {
         "ok": true,
         "report_date": "2026-11-24",
@@ -204,8 +204,8 @@
     },
     "GBPUSD": {
       "asset_class": "fx",
-      "bias_score": -25,
-      "note": "COT26_ETF-22_VIXCont",
+      "bias_score": -30,
+      "note": "COT26_ETF-22_VIXBack",
       "cot": {
         "ok": true,
         "report_date": "2026-11-24",
@@ -229,8 +229,8 @@
     },
     "USDJPY": {
       "asset_class": "fx",
-      "bias_score": 33,
-      "note": "COT91_ETF-12_VIXCont",
+      "bias_score": 17,
+      "note": "COT91_ETF-12_VIXBack",
       "cot": {
         "ok": true,
         "report_date": "2026-11-24",
@@ -254,8 +254,8 @@
     },
     "US500": {
       "asset_class": "index",
-      "bias_score": 10,
-      "note": "COT40_ETF+5_VIXCont",
+      "bias_score": -15,
+      "note": "COT40_ETF+5_VIXBack",
       "cot": {
         "ok": true,
         "report_date": "2026-11-24",
@@ -286,8 +286,8 @@
     },
     "US100": {
       "asset_class": "index",
-      "bias_score": 25,
-      "note": "COT87_ETF+3_VIXCont",
+      "bias_score": 0,
+      "note": "COT87_ETF+3_VIXBack",
       "cot": {
         "ok": true,
         "report_date": "2026-11-24",
