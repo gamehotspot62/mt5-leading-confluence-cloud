@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-04T04:50:45Z",
+  "updated_utc": "2026-12-04T05:58:36Z",
   "global_bias": 7,
   "global_regime": {
     "vix": 18.46,
@@ -14,13 +14,13 @@
     "fed_net_liq_trillion": 5.774,
     "fed_net_liq_4w_pct": -0.29,
     "dxy": 105.1,
-    "dxy_ret20_pct": 3.49,
+    "dxy_ret20_pct": 3.5,
     "breadth_rsp_spy_20d_pct": 2.16,
     "credit_hyg_tlt_20d_pct": 0.79,
     "tech_qqq_xlp_20d_pct": -2.61,
     "stablecoins": {
-      "total_usd_b": 279.46,
-      "chg_7d_pct": -0.57,
+      "total_usd_b": 279.47,
+      "chg_7d_pct": -0.56,
       "chg_30d_pct": -4.48
     },
     "fear_greed": {
@@ -92,8 +92,8 @@
         "netflow_pts": -18.0,
         "ex_supply_30d_pct": 3.22,
         "stablecoins_30d_pct": -4.48,
-        "funding_8h": -8.3e-05,
-        "funding_pts": 1.7,
+        "funding_8h": -0.000101,
+        "funding_pts": 2.0,
         "fear_greed": 6.0
       }
     },
@@ -122,8 +122,8 @@
         "netflow_pts": -20.0,
         "ex_supply_30d_pct": 2.87,
         "stablecoins_30d_pct": -4.48,
-        "funding_8h": 1e-05,
-        "funding_pts": -0.2,
+        "funding_8h": 2.2e-05,
+        "funding_pts": -0.4,
         "fear_greed": 6.0
       }
     },
@@ -229,7 +229,7 @@
     },
     "USDJPY": {
       "asset_class": "fx",
-      "bias_score": 32,
+      "bias_score": 33,
       "note": "COT91_ETF-12_VIXCont",
       "cot": {
         "ok": true,
