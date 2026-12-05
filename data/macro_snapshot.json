@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-05T02:38:19Z",
+  "updated_utc": "2026-12-05T03:43:51Z",
   "global_bias": 2,
   "global_regime": {
     "vix": 21.67,
@@ -13,8 +13,8 @@
     "yield_curve_10y2y": 0.22,
     "fed_net_liq_trillion": 5.775,
     "fed_net_liq_4w_pct": -0.28,
-    "dxy": 104.94,
-    "dxy_ret20_pct": 3.34,
+    "dxy": 104.9,
+    "dxy_ret20_pct": 3.3,
     "breadth_rsp_spy_20d_pct": 2.03,
     "credit_hyg_tlt_20d_pct": 0.54,
     "tech_qqq_xlp_20d_pct": -0.36,
@@ -56,8 +56,8 @@
     },
     "BTCUSD": {
       "asset_class": "crypto",
-      "bias_score": -44,
-      "note": "ExInflow_NegFundSqueeze_ExtremeFearContrarian_COT1",
+      "bias_score": -27,
+      "note": "MVRV_Value_ExInflow_NegFundSqueeze_ExtremeFearContrarian",
       "cot": {
         "ok": true,
         "report_date": "2026-12-01",
@@ -86,19 +86,21 @@
       "cot_score": -25.0,
       "etf_score": -25.0,
       "onchain": {
-        "netflow7_ratio": 0.1179,
+        "mvrv": 0.868,
+        "mvrv_pts": 30.0,
+        "netflow7_ratio": 0.1329,
         "netflow_pts": -20.0,
         "ex_supply_30d_pct": 2.69,
         "stablecoins_30d_pct": -4.51,
-        "funding_8h": -0.000798,
+        "funding_8h": -0.000901,
         "funding_pts": 15.0,
         "fear_greed": 9.0
       }
     },
     "ETHUSD": {
       "asset_class": "crypto",
-      "bias_score": -23,
-      "note": "ExInflow_NegFundSqueeze_ExtremeFearContrarian_ETF-17",
+      "bias_score": -11,
+      "note": "MVRV_Value_ExInflow_NegFundSqueeze_ExtremeFearContrarian",
       "cot": {
         "ok": false
       },
@@ -114,10 +116,13 @@
       "cot_score": 0.0,
       "etf_score": -17.2,
       "onchain": {
-        "netflow7_ratio": 0.1147,
+        "mvrv": 0.728,
+        "mvrv_pts": 30.0,
+        "netflow7_ratio": 0.1155,
         "netflow_pts": -20.0,
+        "ex_supply_30d_pct": 2.38,
         "stablecoins_30d_pct": -4.51,
-        "funding_8h": -0.000225,
+        "funding_8h": -0.00027,
         "funding_pts": 15.0,
         "fear_greed": 9.0
       }
@@ -199,7 +204,7 @@
     },
     "GBPUSD": {
       "asset_class": "fx",
-      "bias_score": -26,
+      "bias_score": -25,
       "note": "COT28_ETF-21_VIXCont",
       "cot": {
         "ok": true,
