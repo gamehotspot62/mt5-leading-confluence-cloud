@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-05T04:43:07Z",
+  "updated_utc": "2026-12-05T05:42:10Z",
   "global_bias": 2,
   "global_regime": {
     "vix": 21.67,
@@ -13,14 +13,14 @@
     "yield_curve_10y2y": 0.22,
     "fed_net_liq_trillion": 5.775,
     "fed_net_liq_4w_pct": -0.28,
-    "dxy": 104.94,
-    "dxy_ret20_pct": 3.34,
+    "dxy": 104.9,
+    "dxy_ret20_pct": 3.3,
     "breadth_rsp_spy_20d_pct": 2.03,
     "credit_hyg_tlt_20d_pct": 0.54,
     "tech_qqq_xlp_20d_pct": -0.36,
     "stablecoins": {
-      "total_usd_b": 278.86,
-      "chg_7d_pct": -0.87,
+      "total_usd_b": 278.85,
+      "chg_7d_pct": -0.88,
       "chg_30d_pct": -4.53
     },
     "fear_greed": {
@@ -92,7 +92,7 @@
         "netflow_pts": -20.0,
         "ex_supply_30d_pct": 2.69,
         "stablecoins_30d_pct": -4.53,
-        "funding_8h": -0.000973,
+        "funding_8h": -0.001093,
         "funding_pts": 15.0,
         "fear_greed": 9.0
       }
@@ -122,7 +122,7 @@
         "netflow_pts": -20.0,
         "ex_supply_30d_pct": 2.38,
         "stablecoins_30d_pct": -4.53,
-        "funding_8h": -0.000289,
+        "funding_8h": -0.000296,
         "funding_pts": 15.0,
         "fear_greed": 9.0
       }
@@ -204,7 +204,7 @@
     },
     "GBPUSD": {
       "asset_class": "fx",
-      "bias_score": -26,
+      "bias_score": -25,
       "note": "COT28_ETF-21_VIXCont",
       "cot": {
         "ok": true,
