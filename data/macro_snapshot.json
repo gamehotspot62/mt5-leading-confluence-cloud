@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-06T09:50:23Z",
+  "updated_utc": "2026-12-06T10:50:14Z",
   "global_bias": 2,
   "global_regime": {
     "vix": 21.67,
@@ -56,8 +56,8 @@
     },
     "BTCUSD": {
       "asset_class": "crypto",
-      "bias_score": -26,
-      "note": "MVRV_Value_ExInflow_NegFundSqueeze_ExtremeFearContrarian",
+      "bias_score": -33,
+      "note": "MVRV_Value_ExInflow_ExtremeFearContrarian_COT1",
       "cot": {
         "ok": true,
         "report_date": "2026-12-01",
@@ -92,8 +92,8 @@
         "netflow_pts": -18.6,
         "ex_supply_30d_pct": 2.59,
         "stablecoins_30d_pct": -4.47,
-        "funding_8h": -0.00016,
-        "funding_pts": 15.0,
+        "funding_8h": -0.000137,
+        "funding_pts": 2.7,
         "fear_greed": 8.0
       }
     },
