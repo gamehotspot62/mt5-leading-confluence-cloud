@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T05:17:44Z",
+  "updated_utc": "2026-12-07T06:52:11Z",
   "global_bias": 2,
   "global_regime": {
     "vix": 21.67,
@@ -13,8 +13,8 @@
     "yield_curve_10y2y": 0.22,
     "fed_net_liq_trillion": 5.775,
     "fed_net_liq_4w_pct": -0.28,
-    "dxy": 105.02,
-    "dxy_ret20_pct": 2.66,
+    "dxy": 104.95,
+    "dxy_ret20_pct": 2.59,
     "breadth_rsp_spy_20d_pct": 2.03,
     "credit_hyg_tlt_20d_pct": 0.54,
     "tech_qqq_xlp_20d_pct": -0.36,
@@ -92,7 +92,7 @@
         "netflow_pts": 20.0,
         "ex_supply_30d_pct": -9.97,
         "stablecoins_30d_pct": -4.01,
-        "funding_8h": -0.000212,
+        "funding_8h": -0.000198,
         "funding_pts": 15.0,
         "fear_greed": 6.0
       }
@@ -122,14 +122,14 @@
         "netflow_pts": -17.9,
         "ex_supply_30d_pct": 3.09,
         "stablecoins_30d_pct": -4.01,
-        "funding_8h": -4.1e-05,
-        "funding_pts": 0.8,
+        "funding_8h": -1.8e-05,
+        "funding_pts": 0.4,
         "fear_greed": 6.0
       }
     },
     "XAGUSD": {
       "asset_class": "metals",
-      "bias_score": -12,
+      "bias_score": -11,
       "note": "COT99_ETF+0_VIXCont",
       "cot": {
         "ok": true,
@@ -179,7 +179,7 @@
     },
     "EURUSD": {
       "asset_class": "fx",
-      "bias_score": -18,
+      "bias_score": -17,
       "note": "COT13_ETF-19_VIXCont",
       "cot": {
         "ok": true,
@@ -229,7 +229,7 @@
     },
     "USDJPY": {
       "asset_class": "fx",
-      "bias_score": 35,
+      "bias_score": 34,
       "note": "COT66_ETF-13_VIXCont",
       "cot": {
         "ok": true,
