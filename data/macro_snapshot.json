@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-07T11:12:33Z",
+  "updated_utc": "2026-12-07T12:20:37Z",
   "global_bias": 2,
   "global_regime": {
-    "vix": 22.07,
+    "vix": 22.01,
     "vix3m": 22.54,
-    "vix_vix3m_ratio": 0.979,
+    "vix_vix3m_ratio": 0.976,
     "vix_state": "CONTANGO_RISK_ON",
     "hy_oas_pct": 3.48,
     "hy_oas_chg20": 0.0,
@@ -13,13 +13,13 @@
     "yield_curve_10y2y": 0.22,
     "fed_net_liq_trillion": 5.775,
     "fed_net_liq_4w_pct": -0.28,
-    "dxy": 104.64,
+    "dxy": 104.63,
     "dxy_ret20_pct": 2.28,
     "breadth_rsp_spy_20d_pct": 2.03,
     "credit_hyg_tlt_20d_pct": 0.54,
     "tech_qqq_xlp_20d_pct": -0.36,
     "stablecoins": {
-      "total_usd_b": 278.58,
+      "total_usd_b": 278.57,
       "chg_7d_pct": -0.65,
       "chg_30d_pct": -4.0
     },
@@ -92,8 +92,8 @@
         "netflow_pts": 20.0,
         "ex_supply_30d_pct": -9.97,
         "stablecoins_30d_pct": -4.0,
-        "funding_8h": -9e-05,
-        "funding_pts": 1.8,
+        "funding_8h": -7.2e-05,
+        "funding_pts": 1.4,
         "fear_greed": 6.0
       }
     },
