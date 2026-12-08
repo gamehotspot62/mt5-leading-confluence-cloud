@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-08T22:11:38Z",
+  "updated_utc": "2026-12-08T23:16:17Z",
   "global_bias": 0,
   "global_regime": {
     "vix": 21.83,
@@ -21,7 +21,7 @@
     "stablecoins": {
       "total_usd_b": 279.39,
       "chg_7d_pct": -0.13,
-      "chg_30d_pct": -3.73
+      "chg_30d_pct": -3.74
     },
     "fear_greed": {
       "value": 7.0,
@@ -91,9 +91,9 @@
         "netflow7_ratio": 0.0621,
         "netflow_pts": -11.2,
         "ex_supply_30d_pct": 2.43,
-        "stablecoins_30d_pct": -3.73,
-        "funding_8h": -1.1e-05,
-        "funding_pts": 0.2,
+        "stablecoins_30d_pct": -3.74,
+        "funding_8h": -6e-06,
+        "funding_pts": 0.1,
         "fear_greed": 7.0
       }
     },
@@ -121,15 +121,15 @@
         "netflow7_ratio": 0.0724,
         "netflow_pts": -13.0,
         "ex_supply_30d_pct": 2.87,
-        "stablecoins_30d_pct": -3.73,
-        "funding_8h": -3e-06,
-        "funding_pts": 0.1,
+        "stablecoins_30d_pct": -3.74,
+        "funding_8h": -1e-06,
+        "funding_pts": 0.0,
         "fear_greed": 7.0
       }
     },
     "XAGUSD": {
       "asset_class": "metals",
-      "bias_score": -5,
+      "bias_score": -6,
       "note": "COT99_ETF+9_VIXCont",
       "cot": {
         "ok": true,
