@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-08T08:42:04Z",
+  "updated_utc": "2026-12-08T09:53:21Z",
   "global_bias": 2,
   "global_regime": {
-    "vix": 22.39,
+    "vix": 21.94,
     "vix3m": 23.8,
-    "vix_vix3m_ratio": 0.941,
+    "vix_vix3m_ratio": 0.922,
     "vix_state": "CONTANGO_RISK_ON",
     "hy_oas_pct": 3.55,
     "hy_oas_chg20": 0.13,
@@ -13,15 +13,15 @@
     "yield_curve_10y2y": 0.22,
     "fed_net_liq_trillion": 5.774,
     "fed_net_liq_4w_pct": -0.28,
-    "dxy": 104.74,
-    "dxy_ret20_pct": 3.03,
+    "dxy": 104.82,
+    "dxy_ret20_pct": 3.12,
     "breadth_rsp_spy_20d_pct": 2.78,
     "credit_hyg_tlt_20d_pct": 0.19,
     "tech_qqq_xlp_20d_pct": -4.34,
     "stablecoins": {
-      "total_usd_b": 279.4,
-      "chg_7d_pct": -0.13,
-      "chg_30d_pct": -3.73
+      "total_usd_b": 279.42,
+      "chg_7d_pct": -0.12,
+      "chg_30d_pct": -3.72
     },
     "fear_greed": {
       "value": 7.0,
@@ -91,9 +91,9 @@
         "netflow7_ratio": 0.0621,
         "netflow_pts": -11.2,
         "ex_supply_30d_pct": 2.43,
-        "stablecoins_30d_pct": -3.73,
-        "funding_8h": -1.7e-05,
-        "funding_pts": 0.3,
+        "stablecoins_30d_pct": -3.72,
+        "funding_8h": -9e-06,
+        "funding_pts": 0.2,
         "fear_greed": 7.0
       }
     },
@@ -121,15 +121,15 @@
         "netflow7_ratio": 0.0724,
         "netflow_pts": -13.0,
         "ex_supply_30d_pct": 2.87,
-        "stablecoins_30d_pct": -3.73,
-        "funding_8h": -9.1e-05,
+        "stablecoins_30d_pct": -3.72,
+        "funding_8h": -8.8e-05,
         "funding_pts": 1.8,
         "fear_greed": 7.0
       }
     },
     "XAGUSD": {
       "asset_class": "metals",
-      "bias_score": -2,
+      "bias_score": -3,
       "note": "COT99_ETF+11_VIXCont",
       "cot": {
         "ok": true,
@@ -179,7 +179,7 @@
     },
     "EURUSD": {
       "asset_class": "fx",
-      "bias_score": -19,
+      "bias_score": -20,
       "note": "COT13_ETF-11_VIXCont",
       "cot": {
         "ok": true,
@@ -229,7 +229,7 @@
     },
     "USDJPY": {
       "asset_class": "fx",
-      "bias_score": 35,
+      "bias_score": 36,
       "note": "COT66_ETF-20_VIXCont",
       "cot": {
         "ok": true,
