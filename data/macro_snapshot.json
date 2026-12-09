@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-09T06:39:52Z",
+  "updated_utc": "2026-12-09T08:50:38Z",
   "global_bias": 0,
   "global_regime": {
-    "vix": 21.83,
+    "vix": 22.68,
     "vix3m": 22.82,
-    "vix_vix3m_ratio": 0.957,
+    "vix_vix3m_ratio": 0.994,
     "vix_state": "CONTANGO_RISK_ON",
     "hy_oas_pct": 3.63,
     "hy_oas_chg20": 0.29,
@@ -13,15 +13,15 @@
     "yield_curve_10y2y": 0.18,
     "fed_net_liq_trillion": 5.775,
     "fed_net_liq_4w_pct": -0.28,
-    "dxy": 104.79,
-    "dxy_ret20_pct": 2.51,
+    "dxy": 104.76,
+    "dxy_ret20_pct": 2.47,
     "breadth_rsp_spy_20d_pct": 2.42,
     "credit_hyg_tlt_20d_pct": 0.26,
     "tech_qqq_xlp_20d_pct": -5.49,
     "stablecoins": {
       "total_usd_b": 280.09,
       "chg_7d_pct": -0.18,
-      "chg_30d_pct": -3.41
+      "chg_30d_pct": -3.4
     },
     "fear_greed": {
       "value": 5.0,
@@ -56,7 +56,7 @@
     },
     "BTCUSD": {
       "asset_class": "crypto",
-      "bias_score": -20,
+      "bias_score": -19,
       "note": "MVRV_Value_ExInflow_ExtremeFearContrarian_COT1",
       "cot": {
         "ok": true,
@@ -91,9 +91,9 @@
         "netflow7_ratio": 0.0543,
         "netflow_pts": -9.8,
         "ex_supply_30d_pct": 2.37,
-        "stablecoins_30d_pct": -3.41,
-        "funding_8h": -3e-06,
-        "funding_pts": 0.1,
+        "stablecoins_30d_pct": -3.4,
+        "funding_8h": -2e-06,
+        "funding_pts": 0.0,
         "fear_greed": 5.0
       }
     },
@@ -121,9 +121,9 @@
         "netflow7_ratio": 0.0304,
         "netflow_pts": -5.5,
         "ex_supply_30d_pct": 2.9,
-        "stablecoins_30d_pct": -3.41,
-        "funding_8h": -1.3e-05,
-        "funding_pts": 0.3,
+        "stablecoins_30d_pct": -3.4,
+        "funding_8h": -2e-05,
+        "funding_pts": 0.4,
         "fear_greed": 5.0
       }
     },
