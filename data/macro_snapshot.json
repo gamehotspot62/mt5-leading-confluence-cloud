@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-12T21:53:12Z",
+  "updated_utc": "2026-12-13T05:59:30Z",
   "global_bias": -2,
   "global_regime": {
     "vix": 23.25,
@@ -19,13 +19,13 @@
     "credit_hyg_tlt_20d_pct": -3.61,
     "tech_qqq_xlp_20d_pct": -5.06,
     "stablecoins": {
-      "total_usd_b": 280.85,
-      "chg_7d_pct": 0.7,
-      "chg_30d_pct": -2.41
+      "total_usd_b": 281.07,
+      "chg_7d_pct": 1.05,
+      "chg_30d_pct": -2.04
     },
     "fear_greed": {
       "value": 7.0,
-      "avg7d": 6.1
+      "avg7d": 6.0
     }
   },
   "symbols": {
@@ -56,7 +56,7 @@
     },
     "BTCUSD": {
       "asset_class": "crypto",
-      "bias_score": 12,
+      "bias_score": 13,
       "note": "MVRV_Value_ExOutflow_ExtremeFearContrarian_COT2",
       "cot": {
         "ok": true,
@@ -86,20 +86,20 @@
       "cot_score": -25.0,
       "etf_score": -16.6,
       "onchain": {
-        "mvrv": 0.919,
+        "mvrv": 0.934,
         "mvrv_pts": 30.0,
-        "netflow7_ratio": -0.4362,
+        "netflow7_ratio": -0.3599,
         "netflow_pts": 20.0,
-        "ex_supply_30d_pct": -12.18,
-        "stablecoins_30d_pct": -2.41,
-        "funding_8h": -0.0,
+        "ex_supply_30d_pct": -9.08,
+        "stablecoins_30d_pct": -2.04,
+        "funding_8h": -1e-06,
         "funding_pts": 0.0,
         "fear_greed": 7.0
       }
     },
     "ETHUSD": {
       "asset_class": "crypto",
-      "bias_score": -3,
+      "bias_score": -2,
       "note": "MVRV_Value_ExInflow_ExtremeFearContrarian_ETF-11",
       "cot": {
         "ok": false
@@ -116,14 +116,14 @@
       "cot_score": 0.0,
       "etf_score": -11.1,
       "onchain": {
-        "mvrv": 0.769,
+        "mvrv": 0.773,
         "mvrv_pts": 30.0,
-        "netflow7_ratio": 0.0374,
-        "netflow_pts": -6.7,
-        "ex_supply_30d_pct": 4.49,
-        "stablecoins_30d_pct": -2.41,
-        "funding_8h": -7e-06,
-        "funding_pts": 0.1,
+        "netflow7_ratio": 0.0348,
+        "netflow_pts": -6.3,
+        "ex_supply_30d_pct": 4.67,
+        "stablecoins_30d_pct": -2.04,
+        "funding_8h": 0.0,
+        "funding_pts": -0.0,
         "fear_greed": 7.0
       }
     },
