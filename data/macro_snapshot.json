@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-19T06:00:30Z",
+  "updated_utc": "2026-12-19T11:52:38Z",
   "global_bias": 7,
   "global_regime": {
     "vix": 17.39,
@@ -19,9 +19,9 @@
     "credit_hyg_tlt_20d_pct": -0.63,
     "tech_qqq_xlp_20d_pct": 5.94,
     "stablecoins": {
-      "total_usd_b": 278.72,
-      "chg_7d_pct": -0.76,
-      "chg_30d_pct": -1.99
+      "total_usd_b": 278.76,
+      "chg_7d_pct": -0.75,
+      "chg_30d_pct": -1.98
     },
     "fear_greed": {
       "value": 12.0,
@@ -91,9 +91,9 @@
         "netflow7_ratio": -0.0302,
         "netflow_pts": 5.4,
         "ex_supply_30d_pct": -12.0,
-        "stablecoins_30d_pct": -1.99,
-        "funding_8h": 1.4e-05,
-        "funding_pts": -0.3,
+        "stablecoins_30d_pct": -1.98,
+        "funding_8h": 8e-06,
+        "funding_pts": -0.2,
         "fear_greed": 12.0
       }
     },
@@ -121,9 +121,9 @@
         "netflow7_ratio": 0.0538,
         "netflow_pts": -9.7,
         "ex_supply_30d_pct": 7.13,
-        "stablecoins_30d_pct": -1.99,
-        "funding_8h": 2e-06,
-        "funding_pts": -0.0,
+        "stablecoins_30d_pct": -1.98,
+        "funding_8h": 5e-06,
+        "funding_pts": -0.1,
         "fear_greed": 12.0
       }
     },
