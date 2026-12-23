@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-23T03:34:15Z",
+  "updated_utc": "2026-12-23T10:58:11Z",
   "global_bias": 10,
   "global_regime": {
-    "vix": 17.35,
-    "vix3m": 20.13,
-    "vix_vix3m_ratio": 0.862,
+    "vix": 17.22,
+    "vix3m": 19.89,
+    "vix_vix3m_ratio": 0.866,
     "vix_state": "CONTANGO_RISK_ON",
     "hy_oas_pct": 3.57,
     "hy_oas_chg20": -0.06,
@@ -13,14 +13,14 @@
     "yield_curve_10y2y": 0.17,
     "fed_net_liq_trillion": 5.9,
     "fed_net_liq_4w_pct": 1.29,
-    "dxy": 106.21,
-    "dxy_ret20_pct": 1.82,
+    "dxy": 106.29,
+    "dxy_ret20_pct": 1.89,
     "breadth_rsp_spy_20d_pct": -2.36,
     "credit_hyg_tlt_20d_pct": 1.61,
     "tech_qqq_xlp_20d_pct": 15.52,
     "stablecoins": {
-      "total_usd_b": 278.53,
-      "chg_7d_pct": -0.7,
+      "total_usd_b": 278.51,
+      "chg_7d_pct": -0.71,
       "chg_30d_pct": -1.19
     },
     "fear_greed": {
@@ -56,7 +56,7 @@
     },
     "BTCUSD": {
       "asset_class": "crypto",
-      "bias_score": 28,
+      "bias_score": 29,
       "note": "MVRV_Value_ExOutflow_ExtremeFearContrarian_COT14",
       "cot": {
         "ok": true,
@@ -92,8 +92,8 @@
         "netflow_pts": 20.0,
         "ex_supply_30d_pct": -10.07,
         "stablecoins_30d_pct": -1.19,
-        "funding_8h": 0.00013,
-        "funding_pts": -2.6,
+        "funding_8h": 3.9e-05,
+        "funding_pts": -0.8,
         "fear_greed": 10.0
       }
     },
@@ -122,14 +122,14 @@
         "netflow_pts": 8.6,
         "ex_supply_30d_pct": 5.1,
         "stablecoins_30d_pct": -1.19,
-        "funding_8h": 2.8e-05,
-        "funding_pts": -0.6,
+        "funding_8h": 1e-06,
+        "funding_pts": -0.0,
         "fear_greed": 10.0
       }
     },
     "XAGUSD": {
       "asset_class": "metals",
-      "bias_score": -3,
+      "bias_score": -4,
       "note": "COT100_ETF-10_VIXCont",
       "cot": {
         "ok": true,
@@ -204,7 +204,7 @@
     },
     "GBPUSD": {
       "asset_class": "fx",
-      "bias_score": 10,
+      "bias_score": 9,
       "note": "COT71_ETF-1_VIXCont",
       "cot": {
         "ok": true,
@@ -229,7 +229,7 @@
     },
     "USDJPY": {
       "asset_class": "fx",
-      "bias_score": 36,
+      "bias_score": 37,
       "note": "COT28_ETF-18_VIXCont",
       "cot": {
         "ok": true,
