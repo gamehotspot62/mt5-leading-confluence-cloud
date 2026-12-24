@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-24T02:57:01Z",
+  "updated_utc": "2026-12-24T09:59:37Z",
   "global_bias": 12,
   "global_regime": {
-    "vix": 15.68,
+    "vix": 15.62,
     "vix3m": 19.16,
-    "vix_vix3m_ratio": 0.818,
+    "vix_vix3m_ratio": 0.815,
     "vix_state": "CONTANGO_RISK_ON",
     "hy_oas_pct": 3.58,
     "hy_oas_chg20": -0.14,
@@ -13,8 +13,8 @@
     "yield_curve_10y2y": 0.17,
     "fed_net_liq_trillion": 5.899,
     "fed_net_liq_4w_pct": 1.27,
-    "dxy": 106.25,
-    "dxy_ret20_pct": 2.48,
+    "dxy": 106.32,
+    "dxy_ret20_pct": 2.55,
     "breadth_rsp_spy_20d_pct": -1.17,
     "credit_hyg_tlt_20d_pct": 1.7,
     "tech_qqq_xlp_20d_pct": 10.35,
@@ -56,7 +56,7 @@
     },
     "BTCUSD": {
       "asset_class": "crypto",
-      "bias_score": 33,
+      "bias_score": 30,
       "note": "MVRV_Value_ExOutflow_ExtremeFearContrarian_COT2",
       "cot": {
         "ok": true,
@@ -71,20 +71,20 @@
         {
           "ticker": "IBIT",
           "ok": true,
-          "cmf10": 0.149,
-          "ret10_pct": -0.97,
-          "score": 5.3
+          "cmf10": 0.222,
+          "ret10_pct": -5.99,
+          "score": 1.0
         },
         {
           "ticker": "FBTC",
           "ok": true,
-          "cmf10": 0.154,
-          "ret10_pct": -0.99,
-          "score": 5.5
+          "cmf10": 0.244,
+          "ret10_pct": -5.9,
+          "score": 2.1
         }
       ],
       "cot_score": -24.2,
-      "etf_score": 5.4,
+      "etf_score": 1.6,
       "onchain": {
         "mvrv": 0.951,
         "mvrv_pts": 30.0,
@@ -92,15 +92,15 @@
         "netflow_pts": 20.0,
         "ex_supply_30d_pct": -12.3,
         "stablecoins_30d_pct": -1.47,
-        "funding_8h": 1.1e-05,
-        "funding_pts": -0.2,
+        "funding_8h": 1e-06,
+        "funding_pts": -0.0,
         "fear_greed": 13.0
       }
     },
     "ETHUSD": {
       "asset_class": "crypto",
-      "bias_score": 28,
-      "note": "MVRV_Value_ExNeut_ExtremeFearContrarian_ETF+23",
+      "bias_score": 26,
+      "note": "MVRV_Value_ExNeut_ExtremeFearContrarian_ETF+19",
       "cot": {
         "ok": false
       },
@@ -108,13 +108,13 @@
         {
           "ticker": "ETHA",
           "ok": true,
-          "cmf10": 0.3,
-          "ret10_pct": 6.33,
-          "score": 23.0
+          "cmf10": 0.388,
+          "ret10_pct": 1.21,
+          "score": 19.2
         }
       ],
       "cot_score": 0.0,
-      "etf_score": 23.0,
+      "etf_score": 19.2,
       "onchain": {
         "mvrv": 0.803,
         "mvrv_pts": 30.0,
@@ -122,8 +122,8 @@
         "netflow_pts": 2.2,
         "ex_supply_30d_pct": 5.51,
         "stablecoins_30d_pct": -1.47,
-        "funding_8h": 4.4e-05,
-        "funding_pts": -0.9,
+        "funding_8h": 5.1e-05,
+        "funding_pts": -1.0,
         "fear_greed": 13.0
       }
     },
@@ -229,7 +229,7 @@
     },
     "USDJPY": {
       "asset_class": "fx",
-      "bias_score": 38,
+      "bias_score": 39,
       "note": "COT31_ETF-24_VIXCont",
       "cot": {
         "ok": true,
