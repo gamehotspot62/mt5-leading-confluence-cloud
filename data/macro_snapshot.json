@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-25T16:46:27Z",
+  "updated_utc": "2026-12-25T21:40:27Z",
   "global_bias": 13,
   "global_regime": {
     "vix": 14.82,
@@ -21,7 +21,7 @@
     "stablecoins": {
       "total_usd_b": 278.82,
       "chg_7d_pct": -0.47,
-      "chg_30d_pct": -1.27
+      "chg_30d_pct": -0.98
     },
     "fear_greed": {
       "value": 15.0,
@@ -56,7 +56,7 @@
     },
     "BTCUSD": {
       "asset_class": "crypto",
-      "bias_score": 45,
+      "bias_score": 46,
       "note": "MVRV_Value_ExOutflow_ExtremeFearContrarian_COT2",
       "cot": {
         "ok": true,
@@ -91,8 +91,8 @@
         "netflow7_ratio": -0.361,
         "netflow_pts": 20.0,
         "ex_supply_30d_pct": -11.68,
-        "stablecoins_30d_pct": -1.27,
-        "funding_8h": 7.2e-05,
+        "stablecoins_30d_pct": -0.98,
+        "funding_8h": 7e-05,
         "funding_pts": -1.4,
         "fear_greed": 15.0
       }
@@ -121,9 +121,9 @@
         "netflow7_ratio": -0.0252,
         "netflow_pts": 4.5,
         "ex_supply_30d_pct": 5.35,
-        "stablecoins_30d_pct": -1.27,
-        "funding_8h": 7.5e-05,
-        "funding_pts": -1.5,
+        "stablecoins_30d_pct": -0.98,
+        "funding_8h": 6.3e-05,
+        "funding_pts": -1.3,
         "fear_greed": 15.0
       }
     },
