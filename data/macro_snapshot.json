@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-25T21:40:27Z",
+  "updated_utc": "2026-12-26T01:49:47Z",
   "global_bias": 13,
   "global_regime": {
     "vix": 14.82,
@@ -19,13 +19,13 @@
     "credit_hyg_tlt_20d_pct": 3.02,
     "tech_qqq_xlp_20d_pct": 11.37,
     "stablecoins": {
-      "total_usd_b": 278.82,
-      "chg_7d_pct": -0.47,
-      "chg_30d_pct": -0.98
+      "total_usd_b": 278.96,
+      "chg_7d_pct": 0.06,
+      "chg_30d_pct": -0.85
     },
     "fear_greed": {
       "value": 15.0,
-      "avg7d": 12.7
+      "avg7d": 13.1
     }
   },
   "symbols": {
@@ -56,8 +56,8 @@
     },
     "BTCUSD": {
       "asset_class": "crypto",
-      "bias_score": 46,
-      "note": "MVRV_Value_ExOutflow_ExtremeFearContrarian_COT2",
+      "bias_score": 30,
+      "note": "ExOutflow_ExtremeFearContrarian_COT2_ETF+25",
       "cot": {
         "ok": true,
         "report_date": "2026-12-21",
@@ -86,21 +86,19 @@
       "cot_score": -24.2,
       "etf_score": 24.5,
       "onchain": {
-        "mvrv": 0.995,
-        "mvrv_pts": 30.0,
-        "netflow7_ratio": -0.361,
+        "netflow7_ratio": -0.2631,
         "netflow_pts": 20.0,
-        "ex_supply_30d_pct": -11.68,
-        "stablecoins_30d_pct": -0.98,
-        "funding_8h": 7e-05,
-        "funding_pts": -1.4,
+        "ex_supply_30d_pct": -11.88,
+        "stablecoins_30d_pct": -0.85,
+        "funding_8h": 7.9e-05,
+        "funding_pts": -1.6,
         "fear_greed": 15.0
       }
     },
     "ETHUSD": {
       "asset_class": "crypto",
-      "bias_score": 32,
-      "note": "MVRV_Value_ExNeut_ExtremeFearContrarian_ETF+25",
+      "bias_score": 25,
+      "note": "ExOutflow_ExtremeFearContrarian_ETF+25_VIXCont",
       "cot": {
         "ok": false
       },
@@ -116,14 +114,11 @@
       "cot_score": 0.0,
       "etf_score": 25.0,
       "onchain": {
-        "mvrv": 0.822,
-        "mvrv_pts": 30.0,
-        "netflow7_ratio": -0.0252,
-        "netflow_pts": 4.5,
-        "ex_supply_30d_pct": 5.35,
-        "stablecoins_30d_pct": -0.98,
-        "funding_8h": 6.3e-05,
-        "funding_pts": -1.3,
+        "netflow7_ratio": -0.0368,
+        "netflow_pts": 6.6,
+        "stablecoins_30d_pct": -0.85,
+        "funding_8h": 5.4e-05,
+        "funding_pts": -1.1,
         "fear_greed": 15.0
       }
     },
