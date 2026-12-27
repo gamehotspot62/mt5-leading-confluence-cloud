@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-27T02:23:20Z",
+  "updated_utc": "2026-12-27T09:17:31Z",
   "global_bias": 13,
   "global_regime": {
     "vix": 14.82,
@@ -56,8 +56,8 @@
     },
     "BTCUSD": {
       "asset_class": "crypto",
-      "bias_score": 30,
-      "note": "ExOutflow_ExtremeFearContrarian_COT2_ETF+25",
+      "bias_score": 46,
+      "note": "MVRV_Value_ExOutflow_ExtremeFearContrarian_COT2",
       "cot": {
         "ok": true,
         "report_date": "2026-12-21",
@@ -86,19 +86,21 @@
       "cot_score": -24.2,
       "etf_score": 24.5,
       "onchain": {
+        "mvrv": 0.997,
+        "mvrv_pts": 30.0,
         "netflow7_ratio": -0.2344,
         "netflow_pts": 20.0,
         "ex_supply_30d_pct": -11.8,
         "stablecoins_30d_pct": -0.71,
-        "funding_8h": 4.6e-05,
-        "funding_pts": -0.9,
+        "funding_8h": 3.1e-05,
+        "funding_pts": -0.6,
         "fear_greed": 16.0
       }
     },
     "ETHUSD": {
       "asset_class": "crypto",
-      "bias_score": 20,
-      "note": "ExOutflow_ExtremeFearContrarian_ETF+25_VIXCont",
+      "bias_score": 38,
+      "note": "MVRV_Value_ExOutflow_ExtremeFearContrarian_ETF+25",
       "cot": {
         "ok": false
       },
@@ -114,12 +116,14 @@
       "cot_score": 0.0,
       "etf_score": 25.0,
       "onchain": {
-        "netflow7_ratio": -0.0563,
-        "netflow_pts": 10.1,
+        "mvrv": 0.83,
+        "mvrv_pts": 30.0,
+        "netflow7_ratio": -0.0617,
+        "netflow_pts": 11.1,
         "ex_supply_30d_pct": 4.71,
         "stablecoins_30d_pct": -0.71,
-        "funding_8h": -1e-06,
-        "funding_pts": 0.0,
+        "funding_8h": 0.0,
+        "funding_pts": -0.0,
         "fear_greed": 16.0
       }
     },
