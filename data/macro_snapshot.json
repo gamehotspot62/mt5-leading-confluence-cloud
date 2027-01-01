@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01T17:40:52Z",
+  "updated_utc": "2027-01-01T22:54:57Z",
   "global_bias": 10,
   "global_regime": {
     "vix": 17.69,
@@ -19,7 +19,7 @@
     "credit_hyg_tlt_20d_pct": 1.58,
     "tech_qqq_xlp_20d_pct": 3.73,
     "stablecoins": {
-      "total_usd_b": 278.12,
+      "total_usd_b": 278.13,
       "chg_7d_pct": -0.23,
       "chg_30d_pct": -0.86
     },
@@ -92,14 +92,14 @@
         "netflow_pts": 15.3,
         "ex_supply_30d_pct": -11.5,
         "stablecoins_30d_pct": -0.86,
-        "funding_8h": 7e-06,
-        "funding_pts": -0.1,
+        "funding_8h": 2.3e-05,
+        "funding_pts": -0.5,
         "fear_greed": 19.0
       }
     },
     "ETHUSD": {
       "asset_class": "crypto",
-      "bias_score": 26,
+      "bias_score": 27,
       "note": "MVRV_Value_ExNeut_ExtremeFearContrarian_ETF+19",
       "cot": {
         "ok": false
@@ -122,8 +122,8 @@
         "netflow_pts": -4.0,
         "ex_supply_30d_pct": 3.22,
         "stablecoins_30d_pct": -0.86,
-        "funding_8h": 5e-05,
-        "funding_pts": -1.0,
+        "funding_8h": 0.0,
+        "funding_pts": -0.0,
         "fear_greed": 19.0
       }
     },
